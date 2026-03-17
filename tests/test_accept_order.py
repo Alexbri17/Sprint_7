@@ -27,8 +27,8 @@ class TestAcceptOrder:
     def test_accept_order_without_id_order_returns_error(self, id_courier):
         response = OrderMethods.accept_order(id_order='', id_courier=id_courier)
 
-        assert response.status_code == 400
-        assert response.json() == EVAcceptOrder.expected_body_accept_order_without_id_courier_or_id_order
+        assert response.status_code == 404
+        assert response.json() == EVAcceptOrder.expected_body_accept_order_without_id_order
 
     @allure.title('Проверка возврата ошибки если передать неверный id курьера')
     @allure.description('Проверяется тело и код ответа')

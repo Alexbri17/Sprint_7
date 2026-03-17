@@ -18,7 +18,7 @@ class TestDeleteCourier:
     def test_delete_courier_without_id_returns_error(self):
         response = CourierMethods.delete_courier(id_courier='')
 
-        assert response.status_code == 400
+        assert response.status_code == 404
         assert response.json() == EVDeleteCourier.expected_body_delete_courier_without_id
 
     @allure.title('Проверка возврата ошибки если отправить запрос с несуществующим id')

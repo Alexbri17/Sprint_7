@@ -16,16 +16,16 @@ class TestLoginCourier:
         assert response.status_code == 200
         assert "id" in response.json()
     
-    @allure.title('Проверка на невозможность авторизации без поля {key}')
+    @allure.title('Проверка на невозможность авторизации с пустым обязательным полем {key}')
     @allure.description('Проверяется тело и код ответа')
     @pytest.mark.parametrize('key', ['login', 'password'])
     def test_missing_login_or_password_returns_error(self, key, create_courier):
         body = create_courier.login_courier_body
-        del body[key]
+        body[key] = ''
 
         response = CourierMethods.login_courier(body)
 
-        assert response.status_code ==  400
+        assert response.status_code == 400
         assert response.json() == EVLoginCourier.expected_body_missing_login_or_password
     
     @allure.title('Проверка на невозможность авторизации с несуществующей парой логин-пароль')

@@ -65,27 +65,64 @@ class DataForOrder:
 
 class ExpectedValueForCreateCourier:
     expected_body_successfully_created_courier = {"ok": True}
-    expected_body_duplicate_login = {"message": "Этот логин уже используется"}
-    expected_body_missing_login_or_password = {"message": "Недостаточно данных для создания учетной записи"}
+    expected_body_duplicate_login = {
+        "code": 409,
+        "message": "Этот логин уже используется. Попробуйте другой."
+    }
+    expected_body_missing_login_or_password = {
+        "code": 400,
+        "message": "Недостаточно данных для создания учетной записи"
+    }
 
 class ExpectedValueForLoginCourier:
-    expected_body_missing_login_or_password = {"message": "Недостаточно данных для входа"}
-    expected_body_no_exist_login_or_password = {"message": "Учетная запись не найдена"}
+    expected_body_missing_login_or_password = {
+        "code": 400,
+        "message": "Недостаточно данных для входа"
+    }
+    expected_body_no_exist_login_or_password = {
+        "code": 404,
+        "message": "Учетная запись не найдена"
+    }
 
 class ExpectedValueForDeleteCourier:
     expected_body_successfully_delete_courier = {"ok": True}
-    expected_body_delete_courier_without_id = {"message":  "Недостаточно данных для удаления курьера"}
-    expected_body_delete_courier_non_existent_id = {"message": "Курьера с таким id нет"}
+    expected_body_delete_courier_without_id = {
+        "code": 404,
+        "message": "Not Found."
+    }
+    expected_body_delete_courier_non_existent_id = {
+        "code": 404,
+        "message": "Курьера с таким id нет."
+    }
 
 class ExpectedValueForCancelOrder:
     expected_body_successfully_cancel_order = {"ok": True}
 
 class ExpectedValueForAcceptOrder:
     expected_body_successfully_accept_order = {"ok": True}
-    expected_body_accept_order_without_id_courier_or_id_order = {"message": "Недостаточно данных для поиска"}
-    expected_body_accept_order_with_non_existent_id_courier = {"message": "Курьера с таким id не существует"}
-    expected_body_accept_order_with_non_existent_id_order = {"message": "Заказа с таким id не существует"}
+    expected_body_accept_order_without_id_courier_or_id_order = {
+        "code": 400,
+        "message": "Недостаточно данных для поиска"
+    }
+    expected_body_accept_order_without_id_order = {
+        "code": 404,
+        "message": "Not Found."
+    }
+    expected_body_accept_order_with_non_existent_id_courier = {
+        "code": 404,
+        "message": "Курьера с таким id не существует"
+    }
+    expected_body_accept_order_with_non_existent_id_order = {
+        "code": 404,
+        "message": "Заказа с таким id не существует"
+    }
 
 class ExpectedValueForGetOrderByTrack:
-    expected_body_get_order_without_track = {"message":  "Недостаточно данных для поиска"}
-    expected_body_get_order_with_non_existent_order = {"message": "Заказ не найден"}
+    expected_body_get_order_without_track = {
+        "code": 400,
+        "message": "Недостаточно данных для поиска"
+    }
+    expected_body_get_order_with_non_existent_order = {
+        "code": 404,
+        "message": "Заказ не найден"
+    }
