@@ -15,6 +15,7 @@
     - test_login_courier_success
     - test_missing_login_or_password_returns_error
     - test_no_exist_login_or_password_returns_error
+    - test_no_exist_login_and_password_returns_error
 - Создание заказа test_create_order
     - test_order_creation_with_optional_colors
 - Список заказов
