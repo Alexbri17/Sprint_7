@@ -1,0 +1,1 @@
+{"uuid": "c6ea8910-a9af-4f7f-aadc-622aba279b26", "children": ["dc016653-f864-497d-9d1b-6f19af2417a7"], "befores": [{"name": "create_courier", "status": "passed", "steps": [{"name": "Создать курьера", "status": "passed", "start": 1769546668260, "stop": 1769546668829}], "start": 1769546668260, "stop": 1769546668832}], "start": 1769546668260, "stop": 1769546669912}

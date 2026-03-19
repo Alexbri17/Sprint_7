@@ -1,0 +1,1 @@
+{"uuid": "6a5dcd96-0857-4181-843d-a1083271c3af", "children": ["f686722c-cf0a-4c27-b492-fb7129e7b885"], "befores": [{"name": "id_courier", "status": "passed", "steps": [{"name": "Авторизовать курьера", "status": "passed", "start": 1769546650066, "stop": 1769546650605}], "start": 1769546650065, "stop": 1769546650608}], "start": 1769546650065, "stop": 1769546651724}
